@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>認可コールバック</title>
+<style>body{font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.8;color:#333}code{background:#f6f8fa;padding:8px 12px;display:block;word-break:break-all;border-radius:6px;font-size:1.1em}</style></head>
+<body>
+<h1>TikTok 認可完了</h1>
+<p id="msg">認可コードを確認しています...</p>
+<code id="code"></code>
+<p>このコードを tiktok_auth.py のプロンプトに貼り付けてください(このページのURL全体を貼り付けてもOKです)。</p>
+<script>
+const p = new URLSearchParams(location.search);
+const c = p.get("code");
+document.getElementById("msg").textContent = c ? "以下が認可コードです:" : "code パラメータが見つかりません。エラー: " + (p.get("error") || "不明");
+document.getElementById("code").textContent = c || "";
+</script>
+</body></html>
